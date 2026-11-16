@@ -5,7 +5,7 @@ A responsive, multi-page portfolio created for the SITE 1101: Principles of Info
 ## Pages
 
 - **Home** (`index.html`): introduction, confirmed education details, profile-photo placeholder, and featured project.
-- **About** (`about.html`): education timeline, interests, an interactive learning map, and the gamified “Learning Quest.”
+- **About** (`about.html`): “The Journey of Izzat: Beyond the Code,” a playable top-down adventure that reveals confirmed education, interests, and project details through exploration.
 - **Projects** (`projects.html`): the hardware-gates project and clearly identified placeholders for Hour of Code and Robotics Project.
 
 ## Project structure
@@ -22,7 +22,13 @@ A responsive, multi-page portfolio created for the SITE 1101: Principles of Info
 ├── js/
 │   ├── main.js
 │   ├── animations.js
-│   └── interactions.js
+│   ├── interactions.js
+│   └── game/
+│       ├── levels.js
+│       ├── player.js
+│       ├── audio.js
+│       ├── ui.js
+│       └── game.js
 ├── images/
 │   ├── favicon.svg
 │   └── profile-placeholder.svg
@@ -62,19 +68,22 @@ All page, stylesheet, script, and image references are relative, so the site can
 - Responsive page navigation with an accessible mobile menu and current-page indicator.
 - Shared dark/light theme toggle (the choice is saved locally when browser storage is available).
 - Scroll-reveal effects, reduced-motion support, smooth in-page scrolling, and a back-to-top control.
-- Selectable interest cards and an interest map. These show areas of interest, not proficiency ratings.
-- The Learning Quest counts when a visitor explores four confirmed profile checkpoints. It is visitor interaction progress, not a personal achievement or skill score.
+- The About page game uses a Canvas world, WASD/arrow movement, wall collision, proximity interaction, collectible letters, a word puzzle, an AND-gate puzzle, gated portals, and a final discovered-information summary.
+- Pause, restart, procedural sound effects with a mute toggle, and touch movement/interact controls are built in. Game badges reward the visitor’s playthrough, not Izzat’s real-world achievements.
+- Personal details appear only after the visitor reaches and interacts with their in-world discoveries. EAPP appears after solving the language challenge; interests appear at their tech stations; project details appear in the lab.
+- No skill ratings, work history, or unconfirmed project details are invented. The Hour of Code and Robotics stations identify themselves as awaiting details.
 - Keyboard skip link, semantic landmarks, focusable controls, and accessible names for icon-only buttons.
 
 The logic-gate visual is an illustration, not a screenshot of the project. The Hour of Code and Robotics Project cards are placeholders and do not claim details that have not been provided.
 
-## Suggested commit sequence
+## Commit sequence
 
 Use separate commits to keep the project history understandable:
 
 1. `feat: add portfolio home page and shared visual system` — shared layout, responsive styling, theme/navigation controls, and home page.
-2. `feat: add interactive about page and learning quest` — education and interests content, learning map, and quest interactions.
+2. `feat: add interactive about page and learning quest` — the initial About-page content and gamified resume.
 3. `feat: add project gallery and project placeholders` — confirmed hardware project and clearly marked future-project cards.
 4. `docs: document local setup and GitHub Pages deployment` — run instructions, deployment steps, and personalization notes.
+5. `feat: turn About page into playable adventure game` — replace the initial gamified resume with the Canvas adventure and its level, puzzle, audio, touch, and discovery systems.
 
 Do not include personal data or assets you have not chosen to publish.
