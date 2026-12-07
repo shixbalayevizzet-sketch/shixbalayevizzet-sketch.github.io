@@ -4,9 +4,9 @@ A responsive, multi-page portfolio created for the SITE 1101: Principles of Info
 
 ## Pages
 
-- **Home** (`index.html`): introduction, confirmed education details, profile-photo placeholder, and featured project.
-- **About** (`about.html`): “Explore Izzat's World,” a compact connected campus map where visitors discover education, interests, and project details by exploring.
-- **Projects** (`projects.html`): INOP, the confirmed hardware-gates project, and clearly identified placeholders for Hour of Code and Robotics Project.
+- **Home** (`index.html`): introduction, confirmed education details, Izzat's supplied profile photo, and a featured project.
+- **About** (`about.html`): “Explore Izzat's World,” a compact connected campus map where visitors discover education, interests, and project details by exploring, followed by an education and experience timeline.
+- **Projects** (`projects.html`): four project cards for the hardware-gates project, Hour of Code, Robotics Project, and INOP, with video links or the project repository.
 
 ## Project structure
 
@@ -31,7 +31,14 @@ A responsive, multi-page portfolio created for the SITE 1101: Principles of Info
 │       └── game.js
 ├── images/
 │   ├── favicon.svg
-│   └── profile-placeholder.svg
+│   ├── izzat.jpeg
+│   ├── inop-logo.jpeg
+│   ├── hardware-project/
+│   │   └── thumbnail.jpg
+│   ├── hour-of-code/
+│   │   └── thumbnail.jpg
+│   └── robotics/
+│       └── thumbnail.jpg
 ├── .gitignore
 └── README.md
 ```
@@ -58,9 +65,8 @@ All page, stylesheet, script, and image references are relative, so the site can
 
 ## Personalization checklist
 
-- Replace `images/profile-placeholder.svg` with a photo you choose and update the image in `index.html` if its filename changes.
 - Replace the GitHub icon's `https://github.com/` destination and the visible GitHub placeholder text with your own profile or repository URL. No username or repository has been assumed.
-- Add confirmed Hour of Code and Robotics Project descriptions, screenshots, and links in `projects.html` when available. Technologies are intentionally marked unspecified until confirmed.
+- Add confirmed Hour of Code and Robotics Project descriptions in `projects.html` when available. Their video thumbnails and links are included; additional project details and technologies are intentionally not assumed.
 - Add any further skills or qualifications only after confirming the details.
 
 ## Interactions and accessibility
@@ -71,12 +77,13 @@ All page, stylesheet, script, and image references are relative, so the site can
 - The About page is one compact Canvas map with five connected areas, WASD/arrow movement, collision detection, a moving minimap marker, location discovery progress, and a Final Room unlocked by visiting the other four locations.
 - Approach a labeled object to see an interaction prompt, then press E or use the mobile Interact button. A discovery window gives the relevant personal information and closes with Back to game.
 - Touch movement controls are provided on mobile. Restart returns to the introduction and clears the discovery progress.
-- Project stations include the INOP team project, the confirmed hardware-gates project, and detail-only placeholders for Hour of Code and Robotics.
-- The INOP description is based on the repository README and checked against its frontend page structure and backend routes. It describes the combined recruitment/applicant-tracking and internal-audit platform without claiming a particular individual contribution.
+- Project stations include all four portfolio projects: the confirmed hardware-gates project, Hour of Code, Robotics Project, and the INOP team project.
+- INOP's description was checked against its repository README and source routes. It covers recruitment/applicant-tracking and internal-audit workflows; its repository documents a React/TypeScript frontend and a Node.js/Express/MongoDB backend. The site does not claim a particular individual contribution.
+- The Home portrait and INOP logo are the supplied original JPEG files. Video thumbnails are saved locally from the three linked YouTube videos so they do not depend on remote image requests when the site is viewed.
 - No programming languages, specific technical skills, screenshots, or project details are invented. The project visuals are labeled illustrations rather than screenshots.
 - Keyboard skip link, semantic landmarks, focusable controls, and accessible names for icon-only buttons.
 
-The INOP and logic-gate visuals are illustrations, not screenshots of the projects. The Hour of Code and Robotics Project cards are placeholders and do not claim details that have not been provided.
+The hardware, Hour of Code, and Robotics cards use thumbnails from their linked videos. The INOP card uses the supplied official project logo. Hour of Code and Robotics descriptions do not claim unconfirmed project details.
 
 ## Commit sequence
 
@@ -88,5 +95,6 @@ Use separate commits to keep the project history understandable:
 4. `docs: document local setup and GitHub Pages deployment` — run instructions, deployment steps, and personalization notes.
 5. `feat: turn About page into playable adventure game` — build the first multi-level Canvas adventure.
 6. `feat: simplify About game into connected campus exploration` — replace the level sequence with one five-location connected map, direct interactions, a minimap, and verified INOP project information.
+7. `feat: add supplied portfolio assets and project videos` — use the supplied portrait and INOP logo, link all project videos, and add the education timeline.
 
 Do not include personal data or assets you have not chosen to publish.
