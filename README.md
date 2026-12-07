@@ -5,8 +5,8 @@ A responsive, multi-page portfolio created for the SITE 1101: Principles of Info
 ## Pages
 
 - **Home** (`index.html`): introduction, confirmed education details, profile-photo placeholder, and featured project.
-- **About** (`about.html`): “The Journey of Izzat: Beyond the Code,” a playable top-down adventure that reveals confirmed education, interests, and project details through exploration.
-- **Projects** (`projects.html`): the hardware-gates project and clearly identified placeholders for Hour of Code and Robotics Project.
+- **About** (`about.html`): “Explore Izzat's World,” a compact connected campus map where visitors discover education, interests, and project details by exploring.
+- **Projects** (`projects.html`): INOP, the confirmed hardware-gates project, and clearly identified placeholders for Hour of Code and Robotics Project.
 
 ## Project structure
 
@@ -24,10 +24,10 @@ A responsive, multi-page portfolio created for the SITE 1101: Principles of Info
 │   ├── animations.js
 │   ├── interactions.js
 │   └── game/
-│       ├── levels.js
+│       ├── locations.js
 │       ├── player.js
-│       ├── audio.js
-│       ├── ui.js
+│       ├── world.js
+│       ├── game-ui.js
 │       └── game.js
 ├── images/
 │   ├── favicon.svg
@@ -68,13 +68,15 @@ All page, stylesheet, script, and image references are relative, so the site can
 - Responsive page navigation with an accessible mobile menu and current-page indicator.
 - Shared dark/light theme toggle (the choice is saved locally when browser storage is available).
 - Scroll-reveal effects, reduced-motion support, smooth in-page scrolling, and a back-to-top control.
-- The About page game uses a Canvas world, WASD/arrow movement, wall collision, proximity interaction, collectible letters, a word puzzle, an AND-gate puzzle, gated portals, and a final discovered-information summary.
-- Pause, restart, procedural sound effects with a mute toggle, and touch movement/interact controls are built in. Game badges reward the visitor’s playthrough, not Izzat’s real-world achievements.
-- Personal details appear only after the visitor reaches and interacts with their in-world discoveries. EAPP appears after solving the language challenge; interests appear at their tech stations; project details appear in the lab.
-- No skill ratings, work history, or unconfirmed project details are invented. The Hour of Code and Robotics stations identify themselves as awaiting details.
+- The About page is one compact Canvas map with five connected areas, WASD/arrow movement, collision detection, a moving minimap marker, location discovery progress, and a Final Room unlocked by visiting the other four locations.
+- Approach a labeled object to see an interaction prompt, then press E or use the mobile Interact button. A discovery window gives the relevant personal information and closes with Back to game.
+- Touch movement controls are provided on mobile. Restart returns to the introduction and clears the discovery progress.
+- Project stations include the INOP team project, the confirmed hardware-gates project, and detail-only placeholders for Hour of Code and Robotics.
+- The INOP description is based on the repository README and checked against its frontend page structure and backend routes. It describes the combined recruitment/applicant-tracking and internal-audit platform without claiming a particular individual contribution.
+- No programming languages, specific technical skills, screenshots, or project details are invented. The project visuals are labeled illustrations rather than screenshots.
 - Keyboard skip link, semantic landmarks, focusable controls, and accessible names for icon-only buttons.
 
-The logic-gate visual is an illustration, not a screenshot of the project. The Hour of Code and Robotics Project cards are placeholders and do not claim details that have not been provided.
+The INOP and logic-gate visuals are illustrations, not screenshots of the projects. The Hour of Code and Robotics Project cards are placeholders and do not claim details that have not been provided.
 
 ## Commit sequence
 
@@ -84,6 +86,7 @@ Use separate commits to keep the project history understandable:
 2. `feat: add interactive about page and learning quest` — the initial About-page content and gamified resume.
 3. `feat: add project gallery and project placeholders` — confirmed hardware project and clearly marked future-project cards.
 4. `docs: document local setup and GitHub Pages deployment` — run instructions, deployment steps, and personalization notes.
-5. `feat: turn About page into playable adventure game` — replace the initial gamified resume with the Canvas adventure and its level, puzzle, audio, touch, and discovery systems.
+5. `feat: turn About page into playable adventure game` — build the first multi-level Canvas adventure.
+6. `feat: simplify About game into connected campus exploration` — replace the level sequence with one five-location connected map, direct interactions, a minimap, and verified INOP project information.
 
 Do not include personal data or assets you have not chosen to publish.

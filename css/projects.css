@@ -7,6 +7,21 @@
 .project-card:hover { transform: translateY(-4px); border-color: rgba(97,217,235,.4); box-shadow: 0 30px 75px rgba(0, 0, 0, .32); }
 .project-visual { position: relative; min-height: 340px; overflow: hidden; background: radial-gradient(ellipse at 50% 49%, rgba(37, 129, 165, .16), transparent 52%), linear-gradient(140deg, #0d1a2a, #0a1321); }
 [data-theme="light"] .project-visual { background: radial-gradient(ellipse at 50% 49%, rgba(32, 172, 190, .19), transparent 52%), linear-gradient(140deg, #dcebf1, #e9eef8); }
+.inop-visual { background: radial-gradient(ellipse at 50% 55%, rgba(81,185,173,.2), transparent 59%), linear-gradient(140deg,#102a35,#11182a); }
+[data-theme="light"] .inop-visual { background: radial-gradient(ellipse at 50% 55%,rgba(81,185,173,.19),transparent 59%),linear-gradient(140deg,#d9eee9,#e8edf5); }
+.inop-dashboard { position: absolute; inset: 20% 10% 18%; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12px; }
+.inop-panel { min-height: 155px; padding: 14px; border: 1px solid rgba(115,207,198,.27); border-radius: 9px; color: #d7e8e5; background: rgba(15,31,43,.86); box-shadow: 0 15px 32px rgba(0,0,0,.2); }
+[data-theme="light"] .inop-panel { color: #35545a; background: rgba(248,251,245,.9); }
+.inop-panel-label { display: block; margin-bottom: 11px; color: #77d7ca; font-size: 7px; font-weight: 700; letter-spacing: .12em; }
+.inop-panel b { display: block; margin-bottom: 11px; font-size: 10px; font-weight: 600; }
+.inop-recruitment > i { display: inline-block; width: 24%; height: 24px; margin-right: 5%; border: 1px solid rgba(125,194,190,.18); border-radius: 4px; background: linear-gradient(180deg,rgba(117,205,192,.14) 0 5px,transparent 5px); }
+.inop-pill { display: block; width: fit-content; margin-top: 11px; padding: 4px 7px; border: 1px solid rgba(114,204,192,.2); border-radius: 11px; color: #9dcac2; font-size: 7px; }
+.inop-audit { border-color: rgba(143,132,215,.27); }
+.inop-audit .inop-panel-label { color: #b6a8f3; }
+.inop-audit-line { display: flex; align-items: center; gap: 7px; margin-top: 8px; color: #a7b9c3; font-size: 8px; }
+[data-theme="light"] .inop-audit-line { color: #5e7279; }
+.inop-audit-line i { width: 7px; height: 7px; border-radius: 2px; background: #75c4ae; }
+.inop-audit-line:nth-of-type(4) i { background: #a994e2; }
 .visual-topline { position: absolute; z-index: 1; top: 17px; right: 19px; left: 19px; display: flex; justify-content: space-between; color: var(--muted); font-size: 7px; letter-spacing: .13em; }
 .logic-diagram { position: absolute; inset: 24% 14% 20%; display: flex; align-items: center; justify-content: center; }
 .logic-inputs { display: flex; flex-direction: column; justify-content: space-around; height: 75%; color: var(--accent); font-size: 9px; }

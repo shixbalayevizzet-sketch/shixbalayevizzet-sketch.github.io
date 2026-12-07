@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d18">
-  <meta name="description" content="Play The Journey of Izzat: Beyond the Code, an interactive adventure through my education, interests, and projects.">
-  <title>The Journey of Izzat: Beyond the Code — About</title>
+  <meta name="description" content="Explore Izzat Shikhbalayev's education, interests, and projects in a compact interactive world.">
+  <title>Explore Izzat's World — About</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/about.css">
   <script src="js/main.js" defer></script>
-  <script src="js/game/levels.js" defer></script>
+  <script src="js/game/locations.js" defer></script>
   <script src="js/game/player.js" defer></script>
-  <script src="js/game/audio.js" defer></script>
-  <script src="js/game/ui.js" defer></script>
+  <script src="js/game/world.js" defer></script>
+  <script src="js/game/interactions.js" defer></script>
+  <script src="js/game/game-ui.js" defer></script>
   <script src="js/game/game.js" defer></script>
 </head>
 <body>
@@ -34,108 +35,102 @@
 
   <main id="main" class="journey-page">
     <section class="container journey-intro">
-      <p class="eyebrow"><span class="status-dot"></span> A playable portfolio adventure</p>
-      <h1>THE JOURNEY OF IZZAT:<br><span class="gradient-text">BEYOND THE CODE</span></h1>
-      <p>Explore a neon world, solve its little mysteries, and uncover the real story behind the player character.</p>
+      <p class="eyebrow"><span class="status-dot"></span> A little world, a real story</p>
+      <h1>EXPLORE <span class="gradient-text">IZZAT'S WORLD</span></h1>
+      <p>Walk around campus, meet the places that shaped my journey, and open the projects by getting close.</p>
     </section>
 
-    <section class="container journey-game" id="journey-game" aria-label="The Journey of Izzat adventure game">
+    <section class="container journey-game" id="journey-game" aria-label="Explore Izzat's World game">
       <div class="game-topbar">
-        <div class="game-level-block">
-          <span class="game-kicker" id="game-level-count">READY TO PLAY</span>
-          <strong id="game-level-name">The Beginning</strong>
+        <div class="game-now">
+          <span class="game-kicker">YOU ARE AT</span>
+          <strong id="current-location">Central Courtyard</strong>
+          <span id="game-hint">Move with WASD or arrows. Walk up to a sign and press E.</span>
         </div>
-        <div class="game-objective"><span>MISSION</span><strong id="game-objective">Start the adventure to find your first signal.</strong></div>
-        <div class="game-top-actions">
-          <button type="button" class="game-control-button" id="sound-toggle" aria-pressed="true" title="Turn sound on">Sound off</button>
-          <button type="button" class="game-control-button" id="pause-game" disabled>Pause</button>
-          <button type="button" class="game-control-button" id="restart-game" disabled>Restart</button>
+        <div class="game-discoveries">
+          <span class="game-kicker">PLACES DISCOVERED</span>
+          <strong id="discovery-count">0 of 5</strong>
+          <div class="game-progress-track" role="progressbar" aria-label="Places discovered" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="game-progress-fill"></span></div>
         </div>
+        <canvas id="world-minimap" width="180" height="100" aria-label="Map of the five campus locations."></canvas>
+        <button type="button" class="game-control-button" id="restart-game" disabled>Restart</button>
       </div>
-      <div class="game-progress-row"><span>ADVENTURE PROGRESS</span><div class="game-progress-track" role="progressbar" aria-label="Adventure progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="game-progress-fill"></span></div><strong id="game-progress-label">0%</strong></div>
 
       <div class="game-stage">
-        <canvas id="journey-canvas" tabindex="0" aria-label="Game world. Use WASD or arrow keys to move. Press E to interact with nearby objects."></canvas>
-        <div class="game-vignette" aria-hidden="true"></div>
+        <canvas id="journey-canvas" tabindex="0" aria-label="Explore the campus. Move with WASD or arrow keys. Press E to interact with nearby places."></canvas>
         <div class="interaction-prompt" id="interaction-prompt" aria-live="polite"></div>
         <div class="game-toast" id="game-toast" role="status" aria-live="polite"></div>
 
         <section class="game-overlay start-overlay" data-game-screen="start" role="dialog" aria-modal="true" aria-labelledby="start-title">
           <div class="start-card">
-            <p class="game-kicker"><span class="status-dot"></span> AN INTERACTIVE ABOUT ME</p>
-            <h2 id="start-title">Welcome to<br><span class="gradient-text">Izzat’s World</span></h2>
-            <p>Follow the signal through a digital campus. Explore every room, collect clues, and earn the route to the final chapter.</p>
-            <div class="start-control-grid"><span><kbd>W A S D</kbd> / <kbd>↑ ↓ ← →</kbd><small>Move</small></span><span><kbd>E</kbd><small>Interact</small></span><span><kbd>P</kbd> / <kbd>Esc</kbd><small>Pause</small></span></div>
-            <button type="button" class="button button-primary game-start-button" id="start-adventure">Start adventure <span aria-hidden="true">↗</span></button>
-            <span class="start-note">On mobile, use the directional pad and interact control below the world.</span>
-          </div>
-        </section>
-
-        <section class="game-overlay" data-game-screen="pause" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
-          <div class="game-modal-card">
-            <p class="game-kicker">SIGNAL PAUSED</p><h2 id="pause-title">Take a breather.</h2>
-            <p>Your discoveries are safe. Resume whenever you’re ready.</p>
-            <div class="modal-actions"><button type="button" class="button button-primary" id="resume-adventure">Resume adventure</button><button type="button" class="button button-quiet" id="pause-restart">Restart from the beginning</button></div>
+            <p class="game-kicker"><span class="status-dot"></span> FIVE PLACES · ONE CONNECTED WORLD</p>
+            <h2 id="start-title">Explore<br><span class="gradient-text">Izzat's World</span></h2>
+            <p>Walk with WASD or arrows. Get close to a labeled object and press E to learn about it. Find four places to open the Final Room. On phones, use the touch controls below.</p>
+            <div class="start-control-grid">
+              <span><span class="control-keys"><kbd>W A S D</kbd><span>or</span><kbd>↑ ↓ ← →</kbd></span><small>Move around</small></span>
+              <span><span class="control-keys"><kbd>E</kbd></span><small>Interact</small></span>
+            </div>
+            <button type="button" class="button button-primary game-start-button" id="start-adventure">Start exploring <span aria-hidden="true">→</span></button>
           </div>
         </section>
 
         <section class="game-overlay" data-game-screen="info" role="dialog" aria-modal="true" aria-labelledby="info-title" hidden>
           <div class="game-modal-card discovery-card">
-            <span class="discovery-stamp" aria-hidden="true">✳</span><p class="game-kicker">DISCOVERY UNLOCKED</p>
-            <h2 id="info-title"></h2><p id="info-body"></p>
-            <a class="button button-primary discovery-link" id="info-link" href="https://youtu.be/oWGpAU7A4QU" target="_blank" rel="noopener noreferrer" hidden>Watch Project <span aria-hidden="true">↗</span></a>
-            <button type="button" class="button button-quiet" id="close-discovery">Return to the world <span aria-hidden="true">→</span></button>
-          </div>
-        </section>
-
-        <section class="game-overlay" data-game-screen="puzzle" role="dialog" aria-modal="true" aria-labelledby="puzzle-title" hidden>
-          <div class="game-modal-card puzzle-card">
-            <p class="game-kicker">FIELD CHALLENGE</p><h2 id="puzzle-title"></h2>
-            <div id="word-puzzle" hidden>
-              <p>Put the five letters you found into the correct order. It’s a word that describes what a student does.</p>
-              <div class="letter-tray" id="letter-tray" aria-label="Collected letters"></div>
-              <form id="word-form" class="word-form">
-                <label for="word-answer">Enter the word</label>
-                <div class="word-answer-row"><input id="word-answer" name="answer" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="word-feedback"><button class="button button-primary" type="submit">Check word</button></div>
-              </form>
-              <p id="word-feedback" class="puzzle-feedback" aria-live="polite"></p>
+            <p class="game-kicker" id="info-kicker">A PLACE IN MY JOURNEY</p>
+            <h2 id="info-title"></h2>
+            <div id="info-body"></div>
+            <div class="info-actions">
+              <a class="button button-primary discovery-link" id="info-link" target="_blank" rel="noopener noreferrer" hidden></a>
+              <button type="button" class="button button-quiet" id="close-discovery">Back to game</button>
             </div>
-            <div id="logic-puzzle" hidden>
-              <p>If both inputs of an AND gate must be on for the output to be on, what is the output when A = 1 and B = 0?</p>
-              <div class="answer-options"><button type="button" class="answer-option" data-logic-answer="1"><kbd>1</kbd> Output 1 — ON</button><button type="button" class="answer-option" data-logic-answer="0"><kbd>2</kbd> Output 0 — OFF</button></div>
-              <p id="logic-feedback" class="puzzle-feedback" aria-live="polite"></p>
-            </div>
-            <button type="button" class="button button-quiet" id="close-puzzle">Leave challenge</button>
           </div>
         </section>
 
         <section class="game-overlay finish-overlay" data-game-screen="finish" role="dialog" aria-modal="true" aria-labelledby="finish-title" hidden>
           <div class="finish-card">
-            <p class="game-kicker"><span class="status-dot"></span> SIGNAL COMPLETE</p>
-            <h2 id="finish-title">The journey<br><span class="gradient-text">goes beyond the code.</span></h2>
-            <p class="finish-lede">You explored every world. Here’s what you uncovered.</p>
-            <div class="finish-summary"><h3>Discovered chapters</h3><ul id="discovery-summary"></ul></div>
-            <div class="finish-achievements"><h3>Badges earned on this run</h3><ul id="achievement-summary"></ul></div>
-            <div class="modal-actions"><a class="button button-primary" href="index.html">Return to portfolio <span aria-hidden="true">↗</span></a><button type="button" class="button button-quiet" id="play-again">Play again</button></div>
+            <p class="game-kicker"><span class="status-dot"></span> FINAL ROOM DISCOVERED</p>
+            <h2 id="finish-title">You discovered<br><span class="gradient-text">my journey!</span></h2>
+            <ul class="journey-summary">
+              <li><strong>Izzat Shikhbalayev</strong></li>
+              <li>Second-year Computer Engineering student at ADA University.</li>
+              <li>Completed Computer Science education at Holberton School Azerbaijan (November 2025 – November 2026).</li>
+              <li>Participated in several hackathons organized at Holberton School Azerbaijan.</li>
+              <li>Contributor to INOP, a four-member team final project.</li>
+            </ul>
+            <div class="finish-actions">
+              <a class="button button-primary" href="projects.html">Visit my projects <span aria-hidden="true">↗</span></a>
+              <a class="button button-quiet" href="index.html">Return to home</a>
+              <button type="button" class="button button-quiet" id="play-again">Explore again</button>
+            </div>
           </div>
         </section>
       </div>
 
       <div class="game-status-bar">
-        <span class="status-marker" aria-hidden="true"></span><p id="game-status" aria-live="polite">A world is waiting. Start when you’re ready.</p>
-        <span class="game-controls-hint"><kbd>E</kbd> INTERACT <span aria-hidden="true">·</span> <kbd>P</kbd> PAUSE</span>
+        <span class="status-marker" aria-hidden="true"></span>
+        <p id="game-status" aria-live="polite">Use the map and location signs to choose where to explore.</p>
+        <span class="game-controls-hint"><kbd>E</kbd> INTERACT</span>
       </div>
-      <div class="touch-controls" aria-label="Touch controls">
-        <div class="touch-pad" role="group" aria-label="Movement controls">
-          <button type="button" data-move="up" aria-label="Move up">↑</button>
-          <button type="button" data-move="left" aria-label="Move left">←</button>
-          <button type="button" data-move="down" aria-label="Move down">↓</button>
-          <button type="button" data-move="right" aria-label="Move right">→</button>
+      <div class="game-bottom">
+        <ol class="location-list" id="location-list" aria-label="Location discoveries">
+          <li data-location="ada">ADA University</li>
+          <li data-location="holberton">Holberton</li>
+          <li data-location="skills">Interests</li>
+          <li data-location="projects">Project Lab</li>
+          <li data-location="final">Final Room</li>
+        </ol>
+        <div class="touch-controls" aria-label="Touch controls">
+          <div class="touch-pad" role="group" aria-label="Movement controls">
+            <button type="button" data-move="up" aria-label="Move up">↑</button>
+            <button type="button" data-move="left" aria-label="Move left">←</button>
+            <button type="button" data-move="down" aria-label="Move down">↓</button>
+            <button type="button" data-move="right" aria-label="Move right">→</button>
+          </div>
+          <button type="button" class="touch-interact" id="touch-interact"><span aria-hidden="true">E</span> Interact</button>
         </div>
-        <button type="button" class="touch-interact" id="touch-interact"><span aria-hidden="true">E</span> Interact</button>
       </div>
     </section>
-    <p class="container game-footer-note">Every profile detail is uncovered in play. The game’s badges reward your exploration—they are not claims about Izzat’s achievements or skill levels.</p>
+    <p class="container game-footer-note">The map stays open and connected. Finding each place reveals the details; the Final Room opens when the first four are explored.</p>
   </main>
 
   <footer class="site-footer"><div class="container footer-inner"><a class="wordmark" href="index.html"><span class="wordmark-mark">IS</span><span>Izzat Shikhbalayev</span></a><p>Interactive portfolio adventure</p><span class="footer-note">Made with curiosity <span aria-hidden="true">✳</span> <span class="github-placeholder">GitHub link placeholder — add your profile URL</span></span></div></footer>
