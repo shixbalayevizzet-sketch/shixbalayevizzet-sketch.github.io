@@ -4,9 +4,9 @@ A responsive, multi-page portfolio created for the SITE 1101: Principles of Info
 
 ## Pages
 
-- **Home** (`index.html`): introduction, confirmed education details, Izzat's supplied profile photo, and a featured project.
-- **About** (`about.html`): “Explore Izzat's World,” a compact connected campus map where visitors discover education, interests, and project details by exploring, followed by an education and experience timeline.
-- **Projects** (`projects.html`): four project cards for the hardware-gates project, Hour of Code, Robotics Project, and INOP, with video links or the project repository.
+- **Home** (`index.html`): introduction, confirmed education details, Izzat's supplied profile photo, and a Selected Work feature using the real breadboard image.
+- **About** (`about.html`): “Explore Izzat's World,” a compact connected campus map, an education and experience timeline, five technical skill cards, and four personal-interest cards.
+- **Projects** (`projects.html`): detailed cards for the hardware logic-gates project, Hour of Code, LEGO Mindstorms EV3 line-following robot, and INOP.
 
 ## Project structure
 
@@ -33,8 +33,7 @@ A responsive, multi-page portfolio created for the SITE 1101: Principles of Info
 │   ├── favicon.svg
 │   ├── izzat.jpeg
 │   ├── inop-logo.jpeg
-│   ├── hardware-project/
-│   │   └── thumbnail.jpg
+│   ├── Logic gate.jpeg
 │   ├── hour-of-code/
 │   │   └── thumbnail.jpg
 │   └── robotics/
@@ -66,7 +65,6 @@ All page, stylesheet, script, and image references are relative, so the site can
 ## Personalization checklist
 
 - Replace the GitHub icon's `https://github.com/` destination and the visible GitHub placeholder text with your own profile or repository URL. No username or repository has been assumed.
-- Add confirmed Hour of Code and Robotics Project descriptions in `projects.html` when available. Their video thumbnails and links are included; additional project details and technologies are intentionally not assumed.
 - Add any further skills or qualifications only after confirming the details.
 
 ## Interactions and accessibility
@@ -77,13 +75,13 @@ All page, stylesheet, script, and image references are relative, so the site can
 - The About page is one compact Canvas map with five connected areas, WASD/arrow movement, collision detection, a moving minimap marker, location discovery progress, and a Final Room unlocked by visiting the other four locations.
 - Approach a labeled object to see an interaction prompt, then press E or use the mobile Interact button. A discovery window gives the relevant personal information and closes with Back to game.
 - Touch movement controls are provided on mobile. Restart returns to the introduction and clears the discovery progress.
-- Project stations include all four portfolio projects: the confirmed hardware-gates project, Hour of Code, Robotics Project, and the INOP team project.
+- The Projects page contains four descriptions based on the provided project information. The INOP card sticks to the confirmed team/project description; no additional technical features are asserted.
 - INOP's description was checked against its repository README and source routes. It covers recruitment/applicant-tracking and internal-audit workflows; its repository documents a React/TypeScript frontend and a Node.js/Express/MongoDB backend. The site does not claim a particular individual contribution.
-- The Home portrait and INOP logo are the supplied original JPEG files. Video thumbnails are saved locally from the three linked YouTube videos so they do not depend on remote image requests when the site is viewed.
-- No programming languages, specific technical skills, screenshots, or project details are invented. The project visuals are labeled illustrations rather than screenshots.
+- The Home portrait, breadboard image, and INOP logo are the supplied original JPEG files. The breadboard image keeps its supplied filename, `Logic gate.jpeg`. Hour of Code and Robotics thumbnails are saved locally from their linked videos.
+- Technical skills list only the five confirmed technologies; Java is explicitly marked as Basics and no proficiency scores are shown. Personal interests are presented separately from skills.
 - Keyboard skip link, semantic landmarks, focusable controls, and accessible names for icon-only buttons.
 
-The hardware, Hour of Code, and Robotics cards use thumbnails from their linked videos. The INOP card uses the supplied official project logo. Hour of Code and Robotics descriptions do not claim unconfirmed project details.
+The Home Selected Work feature and Hardware project card use the supplied breadboard photo. The Hour of Code and Robotics cards use thumbnails from their linked videos. The INOP card uses the supplied official project logo.
 
 ## Commit sequence
 
@@ -96,5 +94,6 @@ Use separate commits to keep the project history understandable:
 5. `feat: turn About page into playable adventure game` — build the first multi-level Canvas adventure.
 6. `feat: simplify About game into connected campus exploration` — replace the level sequence with one five-location connected map, direct interactions, a minimap, and verified INOP project information.
 7. `feat: add supplied portfolio assets and project videos` — use the supplied portrait and INOP logo, link all project videos, and add the education timeline.
+8. `feat: expand project gallery and add skills and interests` — add the real logic-gates photo, detailed project descriptions, and About-page skills and interests.
 
 Do not include personal data or assets you have not chosen to publish.
