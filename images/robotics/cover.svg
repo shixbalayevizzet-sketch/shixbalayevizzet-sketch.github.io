@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="42" y1="18" x2="675" y2="432" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#182539"/>
+      <stop offset="1" stop-color="#34445C"/>
+    </linearGradient>
+    <linearGradient id="robot" x1="255" y1="129" x2="462" y2="314" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE28D"/>
+      <stop offset="1" stop-color="#E8A951"/>
+    </linearGradient>
+    <linearGradient id="sensor" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#73E5D2"/>
+      <stop offset="1" stop-color="#73BFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="450" rx="28" fill="url(#bg)"/>
+  <circle cx="580" cy="92" r="128" fill="#73BFFF" fill-opacity=".07"/>
+  <circle cx="126" cy="95" r="72" fill="#FFE28D" fill-opacity=".07"/>
+  <path d="M79 349c62-70 102 46 167-24s89-117 153-55 105 53 242-33" stroke="#101722" stroke-width="29" stroke-linecap="round"/>
+  <path d="M79 349c62-70 102 46 167-24s89-117 153-55 105 53 242-33" stroke="#92A5AF" stroke-opacity=".24" stroke-width="3" stroke-dasharray="11 13" stroke-linecap="round"/>
+  <rect x="248" y="153" width="224" height="142" rx="25" fill="url(#robot)" stroke="#FFF0C0" stroke-opacity=".68" stroke-width="4"/>
+  <rect x="271" y="176" width="178" height="83" rx="14" fill="#24394A"/>
+  <rect x="294" y="192" width="51" height="50" rx="8" fill="#38596B"/>
+  <rect x="304" y="201" width="31" height="31" rx="5" fill="#263D4D"/>
+  <circle cx="314" cy="215" r="5" fill="url(#sensor)"/>
+  <circle cx="326" cy="215" r="5" fill="url(#sensor)"/>
+  <path d="M365 200h58m-58 17h42m-42 17h50" stroke="#83DCCA" stroke-width="7" stroke-linecap="round"/>
+  <rect x="276" y="276" width="57" height="44" rx="14" fill="#263442" stroke="#A8B6B7" stroke-width="4"/>
+  <rect x="387" y="276" width="57" height="44" rx="14" fill="#263442" stroke="#A8B6B7" stroke-width="4"/>
+  <circle cx="304" cy="298" r="8" fill="#748892"/>
+  <circle cx="415" cy="298" r="8" fill="#748892"/>
+  <path d="M358 295v31" stroke="#73E5D2" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="358" cy="330" r="8" fill="#73E5D2"/>
+  <rect x="52" y="50" width="111" height="34" rx="17" fill="#FFFFFF" fill-opacity=".1"/>
+  <circle cx="71" cy="67" r="5" fill="#73E5D2"/>
+  <text x="85" y="72" fill="#F2F4F7" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">ROBOTICS</text>
+</svg>

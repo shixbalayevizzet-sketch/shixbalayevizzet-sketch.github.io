@@ -91,6 +91,25 @@
     elements.infoKicker.textContent = `${object.locationTitle.toUpperCase()} · DISCOVERY`;
     elements.infoTitle.textContent = object.title;
     elements.infoBody.textContent = "";
+    if (object.coverImage) {
+      const image = document.createElement("img");
+      image.className = "info-cover-image";
+      image.src = object.coverImage;
+      image.alt = object.coverAlt || "";
+      image.width = 720;
+      image.height = 450;
+      image.loading = "eager";
+      image.decoding = "async";
+      image.addEventListener("error", () => {
+        const fallback = document.createElement("div");
+        fallback.className = "info-cover-fallback";
+        fallback.setAttribute("role", "img");
+        fallback.setAttribute("aria-label", object.coverAlt || object.title);
+        fallback.textContent = object.label;
+        image.replaceWith(fallback);
+      }, { once: true });
+      elements.infoBody.append(image);
+    }
     object.body.forEach((text) => {
       const paragraph = document.createElement("p");
       paragraph.textContent = text;

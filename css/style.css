@@ -89,13 +89,13 @@ img, svg { display: block; }
 .primary-nav a:hover, .primary-nav a[aria-current="page"] { color: var(--text); }
 .primary-nav a:hover::after, .primary-nav a[aria-current="page"]::after { right: 0; }
 .header-actions { display: flex; align-items: center; gap: 10px; }
-.github-link, .theme-toggle {
+.github-link, .linkedin-link, .theme-toggle {
   display: grid; place-items: center; width: 36px; height: 36px;
   border: 1px solid var(--line); border-radius: 50%; color: var(--muted);
   background: transparent; transition: color .2s ease, border-color .2s ease, background .2s ease;
 }
-.github-link:hover, .theme-toggle:hover { color: var(--accent); border-color: rgba(97, 217, 235, .45); background: var(--accent-soft); }
-.github-link svg { width: 16px; height: 16px; fill: currentColor; }
+.github-link:hover, .linkedin-link:hover, .theme-toggle:hover { color: var(--accent); border-color: rgba(97, 217, 235, .45); background: var(--accent-soft); }
+.github-link svg, .linkedin-link svg { width: 16px; height: 16px; fill: currentColor; }
 .theme-toggle { cursor: pointer; }
 .theme-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .theme-icon-moon { display: none; }
@@ -197,7 +197,9 @@ h1, h2, h3 { letter-spacing: -.055em; }
 .footer-inner { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .footer-inner > p, .footer-note { margin: 0; color: var(--subtle); font-size: 10px; }
 .footer-note > span:first-child { color: var(--accent); }
-.github-placeholder { display: block; margin-top: 2px; color: var(--subtle); font-size: 9px; }
+.footer-github-link, .footer-linkedin-link { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; color: var(--muted); font-size: 10px; transition: color .2s ease; }
+.footer-github-link:hover, .footer-linkedin-link:hover { color: var(--accent); }
+.footer-github-link svg, .footer-linkedin-link svg { width: 14px; height: 14px; fill: currentColor; }
 .back-to-top {
   position: fixed; z-index: 20; right: 24px; bottom: 24px; width: 40px; height: 40px;
   border: 1px solid var(--line-strong); border-radius: 50%; color: var(--accent);
@@ -225,7 +227,7 @@ h1, h2, h3 { letter-spacing: -.055em; }
   .primary-nav a::after { right: auto; bottom: 8px; width: 0; transition: width .2s ease; }
   .primary-nav a:hover::after, .primary-nav a[aria-current="page"]::after { right: auto; width: 24px; }
   .header-actions { order: 3; gap: 7px; }
-  .github-link, .theme-toggle { width: 33px; height: 33px; }
+  .github-link, .linkedin-link, .theme-toggle { width: 33px; height: 33px; }
   .hero { min-height: auto; grid-template-columns: 1fr; gap: 10px; padding-top: 64px; padding-bottom: 65px; }
   .hero-copy { padding-top: 0; }
   .hero-copy h1, .page-hero h1 { font-size: clamp(43px, 11vw, 66px); }

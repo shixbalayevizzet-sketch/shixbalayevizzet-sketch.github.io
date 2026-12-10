@@ -1,5 +1,11 @@
 (() => {
   const { WORLD, locations, allObjects, obstacles, scenery, finalGate } = window.IzzatWorldData;
+  const coverImages = new Map();
+  allObjects.filter((object) => object.coverImage).forEach((object) => {
+    const image = new Image();
+    image.src = object.coverImage;
+    coverImages.set(object.id, image);
+  });
 
   const colors = {
     grass: "#93b58e",
@@ -273,6 +279,27 @@
           context.lineTo(object.x, object.y + 3);
           context.stroke();
           break;
+        case "hourOfCode":
+        case "robotics": {
+          rounded(context, object.x - 27, object.y - 20, 54, 40, 6, "#304954", glow);
+          const image = coverImages.get(object.id);
+          context.save();
+          context.beginPath();
+          context.roundRect(object.x - 24, object.y - 17, 48, 34, 3);
+          context.clip();
+          if (image && image.complete && image.naturalWidth > 0) {
+            context.drawImage(image, object.x - 24, object.y - 15, 48, 30);
+          } else {
+            context.fillStyle = object.kind === "hourOfCode" ? "#16364d" : "#182f3b";
+            context.fillRect(object.x - 24, object.y - 17, 48, 34);
+            context.fillStyle = object.kind === "hourOfCode" ? "#6ee7d4" : "#ffc66d";
+            context.font = "700 12px ui-monospace, monospace";
+            context.textAlign = "center";
+            context.fillText(object.kind === "hourOfCode" ? "</>" : "EV3", object.x, object.y + 4);
+          }
+          context.restore();
+          break;
+        }
         case "final":
           context.fillStyle = "#b6d6c4";
           context.beginPath();

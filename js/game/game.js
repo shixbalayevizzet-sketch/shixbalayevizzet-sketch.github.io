@@ -92,6 +92,7 @@
     state.mode = "playing";
     keys.clear();
     ui.hideScreens();
+    ui.setTouchEnabled(true);
     ui.setStatus("Keep exploring. The location map shows what you’ve found.");
     canvas.focus({ preventScroll: true });
   }

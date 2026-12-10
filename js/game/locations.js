@@ -114,19 +114,31 @@
           id: "project-hour-of-code",
           x: 858,
           y: 448,
-          kind: "placeholder",
+          kind: "hourOfCode",
           label: "HOUR OF CODE",
-          title: "Hour of Code",
-          body: ["Project details have not been provided yet."]
+          title: "Hour of Code — Sharing Computer Science with the Community",
+          body: [
+            "As part of our SITE 1101 team project at ADA University, we organized an educational Hour of Code event to introduce community participants to computer science and basic algorithmic thinking. We used Microsoft MakeCode to make learning programming more engaging and accessible. The project gave us an opportunity to share our knowledge and encourage others to explore technology."
+          ],
+          coverImage: "images/hour-of-code/cover.svg",
+          coverAlt: "Illustration of a coding activity, with a laptop displaying code beside a group learning together.",
+          link: "https://youtu.be/AmBuxjAVLfs",
+          linkLabel: "Watch Hour of Code Video"
         },
         {
           id: "project-robotics",
           x: 858,
           y: 512,
-          kind: "placeholder",
+          kind: "robotics",
           label: "ROBOTICS",
-          title: "Robotics Project",
-          body: ["Project details have not been provided yet."]
+          title: "Robotics — Autonomous Line-Following Robot",
+          body: [
+            "As part of our SITE 1101 team project, we worked with LEGO Mindstorms EV3 to build and program an autonomous robot inspired by the LEGO Artist Robot. The task was to develop a robot capable of detecting and following a predefined line. We explored motor control, sensor-based movement, and JavaScript programming to improve the robot's accuracy and movement. The project helped us gain practical experience in robotics, engineering, and problem-solving."
+          ],
+          coverImage: "images/robotics/cover.svg",
+          coverAlt: "Illustration of a compact robot following a curved path using a line sensor.",
+          link: "https://youtu.be/N8QrZCqCXjY",
+          linkLabel: "Watch Robotics Video"
         }
       ]
     },

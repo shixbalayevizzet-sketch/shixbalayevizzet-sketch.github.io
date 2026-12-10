@@ -36,6 +36,9 @@
 .game-modal-card { width: min(480px,100%); max-height: 100%; overflow-y: auto; }
 .game-modal-card h2 { margin-bottom: 15px; font-size: clamp(23px,4vw,34px); }
 #info-body h3 { margin: 0 0 10px; color: #3c7070; font-size: 14px; font-weight: 650; }
+#info-body .info-cover-image { display: block; width: 100%; max-height: 225px; margin: 0 0 16px; aspect-ratio: 8 / 5; border: 1px solid rgba(68,102,105,.18); border-radius: 9px; object-fit: cover; background: #102333; transition: transform .2s ease, box-shadow .2s ease; }
+#info-body .info-cover-image:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(31,54,55,.16); }
+#info-body .info-cover-fallback { min-height: 145px; display: grid; place-items: center; margin: 0 0 16px; border: 1px solid rgba(68,102,105,.18); border-radius: 9px; color: #d7f4ed; background: radial-gradient(circle at 50% 35%,rgba(105,229,207,.24),transparent 55%),linear-gradient(135deg,#102333,#245b69); font-size: 12px; font-weight: 750; letter-spacing: .12em; }
 #info-body p { margin: 0 0 12px; color: #586e70; font-size: 11px; line-height: 1.8; }
 #info-body p:last-child { margin-bottom: 0; }
 #info-body .info-note { display: inline-block; margin-top: 2px; padding: 7px 10px; border: 1px solid rgba(74,141,127,.23); border-radius: 6px; color: #426d5c; background: rgba(92,161,126,.08); font-size: 9px; font-weight: 650; }
@@ -170,6 +173,8 @@
   .touch-interact { min-width: 83px; min-height: 44px; font-size: 9px; }
   .game-overlay { padding: 12px; }
   .start-card, .game-modal-card, .finish-card { padding: 20px; }
+  .game-overlay[data-game-screen="info"]:not([hidden]) { position: fixed; z-index: 40; inset: 0; padding: 16px; }
+  .game-overlay[data-game-screen="info"]:not([hidden]) .game-modal-card { max-height: calc(100vh - 32px); }
   .start-card > p:not(.game-kicker), #info-body p { font-size: 10px; }
   .finish-actions { gap: 7px; }
   .finish-actions .button { min-height: 36px; padding-inline: 10px; font-size: 8px; }
