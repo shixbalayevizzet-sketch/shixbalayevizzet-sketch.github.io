@@ -4,18 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d18">
-  <meta name="description" content="Explore Izzat Shikhbalayev's education, interests, and projects in a compact interactive world.">
-  <title>Explore Izzat's World — About</title>
+  <meta name="description" content="Explore Izzat Shikhbalayev's education, interests, and projects through Metro Runner.">
+  <title>Metro Runner — Izzat Shikhbalayev</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/about.css">
   <script src="js/main.js?v=linkedin-social-links" defer></script>
-  <script src="js/game/locations.js?v=project-cover-art" defer></script>
-  <script src="js/game/player.js" defer></script>
-  <script src="js/game/world.js?v=project-cover-art" defer></script>
-  <script src="js/game/interactions.js" defer></script>
-  <script src="js/game/game-ui.js?v=project-cover-art" defer></script>
-  <script src="js/game/game.js?v=touch-controls" defer></script>
+  <script src="js/game/data.js" defer></script>
+  <script src="js/game/input.js" defer></script>
+  <script src="js/game/drawing.js" defer></script>
+  <script src="js/game/logic.js" defer></script>
+  <script src="js/game/game.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,107 +30,45 @@
         <a class="linkedin-link" href="https://www.linkedin.com/in/izz%C9%99t-%C5%9Fixbalayev-204698394" target="_blank" rel="noopener noreferrer" aria-label="Visit Izzat Shikhbalayev's LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
         <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle color theme"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg></button>
       </div>
+      <div class="metro-final-overlay" id="metro-final-overlay" aria-live="polite" hidden>
+        <article class="metro-final-card" role="dialog" aria-modal="true" aria-labelledby="metro-final-title">
+          <h2 id="metro-final-title">Izzat Shikhbalayev</h2>
+          <div class="metro-final-sections" id="metro-final-sections"></div>
+          <button type="button" class="button metro-final-restart" id="metro-final-restart">Restart</button>
+        </article>
+      </div>
     </div>
   </header>
 
   <main id="main" class="journey-page">
     <section class="container journey-intro">
-      <p class="eyebrow"><span class="status-dot"></span> A little world, a real story</p>
-      <h1>EXPLORE <span class="gradient-text">IZZAT'S WORLD</span></h1>
-      <p>Walk around campus, meet the places that shaped my journey, and open the projects by getting close.</p>
+      <p class="eyebrow"><span class="status-dot"></span> Metro Runner · Interactive profile</p>
+      <h1>EXPLORE <span class="gradient-text">MY JOURNEY</span></h1>
+      <p>Run through Izzat's story, collect five coins, and discover education and project milestones along the way.</p>
     </section>
 
-    <section class="container journey-game" id="journey-game" aria-label="Explore Izzat's World game">
-      <div class="game-topbar">
-        <div class="game-now">
-          <span class="game-kicker">YOU ARE AT</span>
-          <strong id="current-location">Central Courtyard</strong>
-          <span id="game-hint">Move with WASD or arrows. Walk up to a sign and press E.</span>
+    <section class="container metro-game" id="journey-game" aria-label="Metro Runner interactive profile">
+      <div class="metro-shell">
+        <div class="metro-stage">
+          <canvas id="metro-canvas" tabindex="0" width="840" height="1280" aria-label="Metro Runner. Use left and right arrow keys or swipe to change tracks, and up arrow or jump to jump."></canvas>
+          <div class="metro-card-overlay" id="metro-overlay" aria-live="polite" hidden>
+            <article class="metro-info-card" role="dialog" aria-modal="true" aria-labelledby="metro-card-title">
+              <p class="metro-card-kicker" id="metro-card-kicker">METRO RUNNER</p>
+              <img class="metro-card-image" id="metro-card-image" alt="" loading="eager" decoding="async" hidden>
+              <h2 id="metro-card-title">Metro Runner</h2>
+              <p id="metro-card-text">Swipe or use arrows to change track and jump. Collect 5 coins to unlock my story.</p>
+              <button type="button" class="button button-primary metro-card-button" id="metro-card-action">Start running</button>
+            </article>
+          </div>
         </div>
-        <div class="game-discoveries">
-          <span class="game-kicker">PLACES DISCOVERED</span>
-          <strong id="discovery-count">0 of 5</strong>
-          <div class="game-progress-track" role="progressbar" aria-label="Places discovered" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="game-progress-fill"></span></div>
-        </div>
-        <canvas id="world-minimap" width="180" height="100" aria-label="Map of the five campus locations."></canvas>
-        <button type="button" class="game-control-button" id="restart-game" disabled>Restart</button>
-      </div>
-
-      <div class="game-stage">
-        <canvas id="journey-canvas" tabindex="0" aria-label="Explore the campus. Move with WASD or arrow keys. Press E to interact with nearby places."></canvas>
-        <div class="interaction-prompt" id="interaction-prompt" aria-live="polite"></div>
-        <div class="game-toast" id="game-toast" role="status" aria-live="polite"></div>
-
-        <section class="game-overlay start-overlay" data-game-screen="start" role="dialog" aria-modal="true" aria-labelledby="start-title">
-          <div class="start-card">
-            <p class="game-kicker"><span class="status-dot"></span> FIVE PLACES · ONE CONNECTED WORLD</p>
-            <h2 id="start-title">Explore<br><span class="gradient-text">Izzat's World</span></h2>
-            <p>Walk with WASD or arrows. Get close to a labeled object and press E to learn about it. Find four places to open the Final Room. On phones, use the touch controls below.</p>
-            <div class="start-control-grid">
-              <span><span class="control-keys"><kbd>W A S D</kbd><span>or</span><kbd>↑ ↓ ← →</kbd></span><small>Move around</small></span>
-              <span><span class="control-keys"><kbd>E</kbd></span><small>Interact</small></span>
-            </div>
-            <button type="button" class="button button-primary game-start-button" id="start-adventure">Start exploring <span aria-hidden="true">→</span></button>
-          </div>
-        </section>
-
-        <section class="game-overlay" data-game-screen="info" role="dialog" aria-modal="true" aria-labelledby="info-title" hidden>
-          <div class="game-modal-card discovery-card">
-            <p class="game-kicker" id="info-kicker">A PLACE IN MY JOURNEY</p>
-            <h2 id="info-title"></h2>
-            <div id="info-body"></div>
-            <div class="info-actions">
-              <a class="button button-primary discovery-link" id="info-link" target="_blank" rel="noopener noreferrer" hidden></a>
-              <button type="button" class="button button-quiet" id="close-discovery">Back to game</button>
-            </div>
-          </div>
-        </section>
-
-        <section class="game-overlay finish-overlay" data-game-screen="finish" role="dialog" aria-modal="true" aria-labelledby="finish-title" hidden>
-          <div class="finish-card">
-            <p class="game-kicker"><span class="status-dot"></span> FINAL ROOM DISCOVERED</p>
-            <h2 id="finish-title">You discovered<br><span class="gradient-text">my journey!</span></h2>
-            <ul class="journey-summary">
-              <li><strong>Izzat Shikhbalayev</strong></li>
-              <li>Second-year Computer Engineering student at ADA University.</li>
-              <li>Completed Computer Science education at Holberton School Azerbaijan (November 2025 – November 2026).</li>
-              <li>Participated in several hackathons organized at Holberton School Azerbaijan.</li>
-              <li>Contributor to INOP, a four-member team final project.</li>
-            </ul>
-            <div class="finish-actions">
-              <a class="button button-primary" href="projects.html">Visit my projects <span aria-hidden="true">↗</span></a>
-              <a class="button button-quiet" href="index.html">Return to home</a>
-              <button type="button" class="button button-quiet" id="play-again">Explore again</button>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div class="game-status-bar">
-        <span class="status-marker" aria-hidden="true"></span>
-        <p id="game-status" aria-live="polite">Use the map and location signs to choose where to explore.</p>
-        <span class="game-controls-hint"><kbd>E</kbd> INTERACT</span>
-      </div>
-      <div class="game-bottom">
-        <ol class="location-list" id="location-list" aria-label="Location discoveries">
-          <li data-location="ada">ADA University</li>
-          <li data-location="holberton">Holberton</li>
-          <li data-location="skills">Interests</li>
-          <li data-location="projects">Project Lab</li>
-          <li data-location="final">Final Room</li>
-        </ol>
-        <div class="touch-controls" aria-label="Touch controls">
-          <div class="touch-pad" role="group" aria-label="Movement controls">
-            <button type="button" data-move="up" aria-label="Move up">↑</button>
-            <button type="button" data-move="left" aria-label="Move left">←</button>
-            <button type="button" data-move="down" aria-label="Move down">↓</button>
-            <button type="button" data-move="right" aria-label="Move right">→</button>
-          </div>
-          <button type="button" class="touch-interact" id="touch-interact"><span aria-hidden="true">E</span> Interact</button>
+        <div class="metro-mobile-controls" aria-label="Touch controls">
+          <button type="button" id="metro-left" aria-label="Move left">←</button>
+          <button type="button" id="metro-jump" aria-label="Jump">Jump</button>
+          <button type="button" id="metro-right" aria-label="Move right">→</button>
         </div>
       </div>
+      <button type="button" class="metro-skip-button" id="metro-skip">Skip and show all</button>
     </section>
-    <p class="container game-footer-note">The map stays open and connected. Finding each place reveals the details; the Final Room opens when the first four are explored.</p>
 
     <section class="container education-section" aria-labelledby="education-title">
       <div class="education-heading">

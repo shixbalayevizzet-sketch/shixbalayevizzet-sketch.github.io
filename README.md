@@ -5,7 +5,7 @@ A responsive, multi-page portfolio created for the SITE 1101: Principles of Info
 ## Pages
 
 - **Home** (`index.html`): introduction, confirmed education details, Izzat's supplied profile photo, and a Selected Work feature using the real breadboard image.
-- **About** (`about.html`): “Explore Izzat's World,” a compact connected campus map, an education and experience timeline, five technical skill cards, and four personal-interest cards.
+- **About** (`about.html`): “Metro Runner,” a three-track endless runner with trains, barriers, jumping, five collectible coins, and five profile information cards, plus the education timeline, technical skill cards, and personal-interest cards.
 - **Projects** (`projects.html`): detailed cards for the hardware logic-gates project, Hour of Code, LEGO Mindstorms EV3 line-following robot, and INOP.
 
 ## Project structure
@@ -24,10 +24,10 @@ A responsive, multi-page portfolio created for the SITE 1101: Principles of Info
 │   ├── animations.js
 │   ├── interactions.js
 │   └── game/
-│       ├── locations.js
-│       ├── player.js
-│       ├── world.js
-│       ├── game-ui.js
+│       ├── data.js
+│       ├── input.js
+│       ├── logic.js
+│       ├── drawing.js
 │       └── game.js
 ├── images/
 │   ├── favicon.svg
@@ -74,9 +74,11 @@ All page, stylesheet, script, and image references are relative, so the site can
 - Responsive page navigation with an accessible mobile menu and current-page indicator.
 - Shared dark/light theme toggle (the choice is saved locally when browser storage is available).
 - Scroll-reveal effects, reduced-motion support, smooth in-page scrolling, and a back-to-top control.
-- The About page is one compact Canvas map with five connected areas, WASD/arrow movement, collision detection, a moving minimap marker, location discovery progress, and a Final Room unlocked by visiting the other four locations.
-- Approach a labeled object to see an interaction prompt, then press E or use the mobile Interact button. A discovery window gives the relevant personal information and closes with Back to game.
-- Touch movement controls are provided on mobile. Restart returns to the introduction and clears the discovery progress.
+- The About page uses Metro Runner, a three-track Canvas endless runner with trains, barriers, jumping, swipe and keyboard controls, and five collectible coins.
+- Coins display their original Metro Runner information in individual popups. Project coins include the existing Logic Gates, Hour of Code, or Robotics image above that text.
+- Collecting the fifth coin stops the runner and opens a text-only final card containing all five original coin titles and descriptions in order.
+- Continue resumes individual coin popups. Restart resets the fifth-coin final card and all game progress; a crash restarts progress from zero.
+- Mobile controls provide left, right, and jump buttons, while “Skip and show all” opens all five profile cards together.
 - The Projects page contains four descriptions based on the provided project information. The INOP card sticks to the confirmed team/project description; no additional technical features are asserted.
 - INOP's description was checked against its repository README and source routes. It covers recruitment/applicant-tracking and internal-audit workflows; its repository documents a React/TypeScript frontend and a Node.js/Express/MongoDB backend. The site does not claim a particular individual contribution.
 - The Home portrait, breadboard image, and INOP logo are the supplied original JPEG files. The breadboard image keeps its supplied filename, `Logic gate.jpeg`. The Projects page uses `team.jpeg` for Hour of Code and `robot.jpeg` for Robotics; the About game retains its local illustrated SVG covers.
@@ -94,7 +96,7 @@ Use separate commits to keep the project history understandable:
 3. `feat: add project gallery and project placeholders` — confirmed hardware project and clearly marked future-project cards.
 4. `docs: document local setup and GitHub Pages deployment` — run instructions, deployment steps, and personalization notes.
 5. `feat: turn About page into playable adventure game` — build the first multi-level Canvas adventure.
-6. `feat: simplify About game into connected campus exploration` — replace the level sequence with one five-location connected map, direct interactions, a minimap, and verified INOP project information.
+6. `feat: replace About game with Metro Runner` — replace the campus map with a three-track runner, coin-paused profile cards, collision logic, and modular data/input/drawing/logic files.
 7. `feat: add supplied portfolio assets and project videos` — use the supplied portrait and INOP logo, link all project videos, and add the education timeline.
 8. `feat: expand project gallery and add skills and interests` — add the real logic-gates photo, detailed project descriptions, and About-page skills and interests.
 

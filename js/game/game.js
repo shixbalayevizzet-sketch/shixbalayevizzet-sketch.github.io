@@ -1,227 +1,143 @@
 (() => {
-  const { WORLD, locations, obstacles } = window.IzzatWorldData;
-  const { createPlayer, movePlayer } = window.IzzatPlayer;
-  const { drawWorld, drawMiniMap, getLocationAt } = window.IzzatWorld;
-  const tracker = window.IzzatInteractions.createTracker();
-  const ui = window.IzzatGameUI;
-  const canvas = ui.elements.canvas;
-  const context = canvas.getContext("2d");
-  const miniContext = ui.elements.miniMap.getContext("2d");
-  const gameShell = document.getElementById("journey-game");
-  const keys = new Set();
-  const state = {
-    mode: "menu",
-    player: createPlayer(),
-    lastFrame: 0,
-    lastUiLocation: "",
-    lastUiCount: -1,
-    mapFrame: 0
+  const canvas=document.getElementById("metro-canvas");
+  const ctx=canvas.getContext("2d");
+  const overlay=document.getElementById("metro-overlay");
+  const title=document.getElementById("metro-card-title");
+  const kicker=document.getElementById("metro-card-kicker");
+  const text=document.getElementById("metro-card-text");
+  const cardImage=document.getElementById("metro-card-image");
+  const action=document.getElementById("metro-card-action");
+  const skip=document.getElementById("metro-skip");
+  const finalOverlay=document.getElementById("metro-final-overlay");
+  const finalSections=document.getElementById("metro-final-sections");
+  const finalRestart=document.getElementById("metro-final-restart");
+  const logic=window.MetroRunnerLogic;
+  const drawing=window.MetroRunnerDrawing;
+  const input=window.MetroRunnerInput;
+  const state=logic.createState();
+  let last=0;
+  let cardMode="start";
+
+  ctx.setTransform(2,0,0,2,0,0);
+  ctx.imageSmoothingEnabled=true;
+
+  window.MetroRunner={
+    state,
+    reset:()=>logic.reset(state),
+    getCardCount:()=>state.coins,
+    showCoin:(card)=>showCoinCard(card),
+    showFinal:(cards)=>showFinalCard(cards)
   };
 
-  if (!context || !miniContext) throw new Error("The portfolio game requires Canvas 2D support.");
-
-  function resizeCanvas() {
-    const bounds = canvas.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return;
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(bounds.width * pixelRatio);
-    canvas.height = Math.round(bounds.height * pixelRatio);
-    context.setTransform(canvas.width / WORLD.width, 0, 0, canvas.height / WORLD.height, 0, 0);
-    context.imageSmoothingEnabled = true;
-  }
-
-  function directionFromKeys() {
-    return {
-      x: Number(keys.has("d") || keys.has("arrowright")) - Number(keys.has("a") || keys.has("arrowleft")),
-      y: Number(keys.has("s") || keys.has("arrowdown")) - Number(keys.has("w") || keys.has("arrowup"))
-    };
-  }
-
-  function updateHud() {
-    const location = getLocationAt(state.player.x, state.player.y);
-    const count = tracker.getLocationCount();
-    if (location.id !== state.lastUiLocation || count !== state.lastUiCount) {
-      ui.updateWorldState(
-        location,
-        count,
-        tracker.getDiscoveredLocations(),
-        locations,
-        tracker.isFinalUnlocked()
-      );
-      state.lastUiLocation = location.id;
-      state.lastUiCount = count;
+  function showCard(cardTitle,cardText,buttonText,mode,imageSrc,imageAlt) {
+    state.running=false;
+    cardMode=mode;
+    kicker.textContent=mode==="crash"?"RUN ENDED":"METRO RUNNER";
+    title.textContent=cardTitle;
+    text.textContent=cardText;
+    action.textContent=buttonText;
+    if (imageSrc) {
+      cardImage.src=imageSrc;
+      cardImage.alt=imageAlt || "";
+      cardImage.hidden=false;
+    } else {
+      cardImage.removeAttribute("src");
+      cardImage.alt="";
+      cardImage.hidden=true;
     }
+    overlay.hidden=false;
+    action.focus({preventScroll:true});
   }
 
-  function startGame() {
-    state.player = createPlayer();
-    state.mode = "playing";
-    state.lastUiLocation = "";
-    keys.clear();
-    ui.hideScreens();
-    ui.setStarted(true);
-    ui.setStatus("Find a place you’d like to explore. Labeled objects can be opened when you’re close.");
-    canvas.focus({ preventScroll: true });
-    updateHud();
+  function showCoinCard(card) {
+    showCard(card[0],card[1],"Continue","coin",card[2],card[3]);
   }
 
-  function resetGame() {
-    tracker.reset();
-    state.player = createPlayer();
-    state.mode = "menu";
-    state.lastUiLocation = "";
-    state.lastUiCount = -1;
-    keys.clear();
-    ui.setStarted(false);
-    ui.setPrompt(null, false);
-    ui.setStatus("Use the map and location signs to choose where to explore.");
-    ui.updateWorldState(
-      getLocationAt(state.player.x, state.player.y),
-      0,
-      new Set(),
-      locations,
-      false
-    );
-    state.lastUiLocation = "courtyard";
-    state.lastUiCount = 0;
-    ui.showScreen("start");
-  }
-
-  function closeInfo() {
-    if (state.mode !== "info") return;
-    state.mode = "playing";
-    keys.clear();
-    ui.hideScreens();
-    ui.setTouchEnabled(true);
-    ui.setStatus("Keep exploring. The location map shows what you’ve found.");
-    canvas.focus({ preventScroll: true });
-  }
-
-  function interact() {
-    if (state.mode !== "playing") return;
-    const object = tracker.findNearby(state.player);
-    if (!object) {
-      ui.showToast("Move closer to a labeled object to interact.");
-      return;
-    }
-
-    const result = tracker.discover(object);
-    updateHud();
-    if (result.newLocation) {
-      ui.showToast(`${object.locationTitle} discovered · ${result.locationCount} of 5 places`);
-    } else if (result.newObject) {
-      ui.showToast(`${object.title} discovered`);
-    }
-    if (result.finalUnlocked && result.newLocation) {
-      ui.showToast("Final Room unlocked. Follow the north path from the courtyard.");
-    }
-
-    if (object.locationId === "final") {
-      state.mode = "complete";
-      ui.setStarted(false);
-      ui.setStatus("Journey complete. Choose where you’d like to go next.");
-      ui.showFinish();
-      return;
-    }
-
-    state.mode = "info";
-    keys.clear();
-    ui.setTouchEnabled(false);
-    ui.setStatus(`${object.locationTitle} · discovery opened`);
-    ui.showInfo(object);
-  }
-
-  function keyboardTargetIsTextInput(target) {
-    return target instanceof HTMLElement && (target.matches("input, textarea, select") || target.isContentEditable);
-  }
-
-  function onKeyDown(event) {
-    if (keyboardTargetIsTextInput(event.target)) return;
-    if (!gameShell.contains(document.activeElement)) return;
-    const key = event.key.toLowerCase();
-    if (key === "escape" && state.mode === "info") {
-      event.preventDefault();
-      closeInfo();
-      return;
-    }
-    if (state.mode !== "playing") return;
-    if (["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d"].includes(key)) {
-      event.preventDefault();
-      keys.add(key);
-    } else if (key === "e" || key === "enter") {
-      event.preventDefault();
-      interact();
-    }
-  }
-
-  function onKeyUp(event) {
-    keys.delete(event.key.toLowerCase());
-  }
-
-  function setupTouchControls() {
-    document.querySelectorAll("[data-move]").forEach((button) => {
-      const direction = button.dataset.move;
-      const key = { up: "arrowup", down: "arrowdown", left: "arrowleft", right: "arrowright" }[direction];
-      button.addEventListener("pointerdown", (event) => {
-        event.preventDefault();
-        button.setPointerCapture(event.pointerId);
-        keys.add(key);
-      });
-      const release = () => keys.delete(key);
-      button.addEventListener("pointerup", release);
-      button.addEventListener("pointercancel", release);
-      button.addEventListener("lostpointercapture", release);
-      button.addEventListener("click", (event) => {
-        if (event.detail !== 0 || state.mode !== "playing") return;
-        keys.add(key);
-        window.setTimeout(release, 150);
-      });
+  function showFinalCard(cards) {
+    state.running=false;
+    state.items=[];
+    state.finished=true;
+    finalSections.textContent="";
+    cards.forEach((card) => {
+      const section=document.createElement("section");
+      section.className="metro-final-section";
+      const heading=document.createElement("h3");
+      heading.textContent=card[0];
+      const description=document.createElement("p");
+      description.textContent=card[1];
+      section.append(heading,description);
+      finalSections.append(section);
     });
+    overlay.hidden=true;
+    finalOverlay.hidden=false;
   }
+
+  function startRun() {
+    const AudioContext=window.AudioContext || window.webkitAudioContext;
+    if (AudioContext && !state.audio) state.audio=new AudioContext();
+    state.running=true;
+    overlay.hidden=true;
+    finalOverlay.hidden=true;
+    state.finished=false;
+    canvas.focus({preventScroll:true});
+  }
+
+  action.addEventListener("click", () => {
+    if (cardMode==="crash" || cardMode==="start") {
+      logic.reset(state);
+      startRun();
+    } else if (cardMode==="skip") {
+      logic.reset(state);
+      startRun();
+    } else {
+      startRun();
+    }
+  });
+
+  finalRestart.addEventListener("click", () => {
+    finalOverlay.hidden=true;
+    logic.reset(state);
+    state.finished=false;
+    startRun();
+  });
+
+  skip.addEventListener("click", () => {
+    const cards=window.MetroRunnerData.cards;
+    state.running=false;
+    cardMode="skip";
+    kicker.textContent="MY JOURNEY";
+    title.textContent="Izzat Shikhbalayev";
+    text.innerHTML=cards.map(card=>`<strong>${card[0]}</strong><br>${card[1]}`).join("<br><br>");
+    cardImage.hidden=true;
+    cardImage.removeAttribute("src");
+    action.textContent="Continue";
+    overlay.hidden=false;
+    action.focus({preventScroll:true});
+  });
+
+  input.bind(canvas,state,{
+    move:(direction)=>logic.move(state,direction),
+    jump:()=>logic.jump(state)
+  });
+
+  showCard("Metro Runner","Swipe or use arrows to change track and jump. Collect 5 coins to unlock my story.","Start running","start");
 
   function frame(time) {
-    const delta = Math.min((time - (state.lastFrame || time)) / 1000, .04);
-    state.lastFrame = time;
-    const direction = state.mode === "playing" ? directionFromKeys() : { x: 0, y: 0 };
-    if (state.mode === "playing") {
-      movePlayer(state.player, direction, delta, obstacles, !tracker.isFinalUnlocked());
+    const dt=Math.min((time-last)/1000,.05);
+    last=time;
+    if (state.running) {
+      state.position += (state.lane-state.position)*Math.min(1,dt*13);
+      logic.update(state,dt,
+        (cardOrCards,final)=>{
+          if (final) showFinalCard(cardOrCards);
+          else showCoinCard(cardOrCards);
+        },
+        ()=>showCard("Crash!","Your run is over. Start again from the beginning.","Try again","crash")
+      );
     }
-
-    const nearby = state.mode === "playing" ? tracker.findNearby(state.player) : null;
-    drawWorld(context, state.player, time, {
-      nearby,
-      discoveredObjects: tracker.getDiscoveredObjects(),
-      finalUnlocked: tracker.isFinalUnlocked(),
-      mode: state.mode,
-      moving: Boolean(direction.x || direction.y)
-    });
-    ui.setPrompt(nearby, state.mode === "playing");
-    updateHud();
-    state.mapFrame += 1;
-    if (state.mapFrame % 6 === 0) {
-      drawMiniMap(miniContext, state.player, tracker.getDiscoveredLocations(), tracker.isFinalUnlocked());
-    }
+    drawing.draw(ctx,state);
     requestAnimationFrame(frame);
   }
 
-  document.getElementById("start-adventure").addEventListener("click", startGame);
-  document.getElementById("restart-game").addEventListener("click", resetGame);
-  document.getElementById("play-again").addEventListener("click", resetGame);
-  document.getElementById("close-discovery").addEventListener("click", closeInfo);
-  document.getElementById("touch-interact").addEventListener("click", interact);
-  document.querySelector('[data-game-screen="info"]').addEventListener("click", (event) => {
-    if (event.target === event.currentTarget) closeInfo();
-  });
-  canvas.addEventListener("pointerdown", () => canvas.focus({ preventScroll: true }));
-  window.addEventListener("keydown", onKeyDown);
-  window.addEventListener("keyup", onKeyUp);
-  window.addEventListener("blur", () => keys.clear());
-  window.addEventListener("resize", resizeCanvas);
-  setupTouchControls();
-
-  ui.setStarted(false);
-  ui.updateWorldState(getLocationAt(state.player.x, state.player.y), 0, new Set(), locations, false);
-  drawMiniMap(miniContext, state.player, new Set(), false);
-  resizeCanvas();
   requestAnimationFrame(frame);
 })();
