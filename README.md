@@ -35,9 +35,11 @@ A responsive, multi-page portfolio created for the SITE 1101: Principles of Info
 │   ├── inop-logo.jpeg
 │   ├── Logic gate.jpeg
 │   ├── hour-of-code/
-│   │   └── thumbnail.jpg
+│   │   ├── team.jpeg
+│   │   └── cover.svg
 │   └── robotics/
-│       └── thumbnail.jpg
+│       ├── robot.jpeg
+│       └── cover.svg
 ├── .gitignore
 └── README.md
 ```
@@ -77,11 +79,11 @@ All page, stylesheet, script, and image references are relative, so the site can
 - Touch movement controls are provided on mobile. Restart returns to the introduction and clears the discovery progress.
 - The Projects page contains four descriptions based on the provided project information. The INOP card sticks to the confirmed team/project description; no additional technical features are asserted.
 - INOP's description was checked against its repository README and source routes. It covers recruitment/applicant-tracking and internal-audit workflows; its repository documents a React/TypeScript frontend and a Node.js/Express/MongoDB backend. The site does not claim a particular individual contribution.
-- The Home portrait, breadboard image, and INOP logo are the supplied original JPEG files. The breadboard image keeps its supplied filename, `Logic gate.jpeg`. The About game uses local illustrated SVG covers for its Hour of Code and Robotics stations; the Projects page also retains its local video thumbnails.
+- The Home portrait, breadboard image, and INOP logo are the supplied original JPEG files. The breadboard image keeps its supplied filename, `Logic gate.jpeg`. The Projects page uses `team.jpeg` for Hour of Code and `robot.jpeg` for Robotics; the About game retains its local illustrated SVG covers.
 - Technical skills list only the five confirmed technologies; Java is explicitly marked as Basics and no proficiency scores are shown. Personal interests are presented separately from skills.
 - Keyboard skip link, semantic landmarks, focusable controls, and accessible names for icon-only buttons.
 
-The Home Selected Work feature and Hardware project card use the supplied breadboard photo. The Hour of Code and Robotics cards use thumbnails from their linked videos, while the About game uses locally stored illustrated covers in both the world and discovery windows. The INOP card uses the supplied official project logo.
+The Home Selected Work feature and Hardware project card use the supplied breadboard photo. The Hour of Code and Robotics cards use the supplied team and robot photos, while the About game uses locally stored illustrated covers in both the world and discovery windows. The INOP card uses the supplied official project logo.
 
 ## Commit sequence
 
